@@ -67,10 +67,11 @@ button{grid-column:1/-1;background:#b3202a;border-color:#b3202a;color:#fff;font-
   <button id="env"><span class="e"><span class="f"></span><span class="s">♥</span></span><span class="t" id="for"></span><span class="h">Tap to open your surprise</span></button>
 </div>
 <div class="form">
-  <label>Kis ke liye (To)<input id="to" maxlength="24" placeholder="Ayesha"></label>
-  <label>Kis ki taraf se (From)<input id="by" maxlength="24" placeholder="Nimra"></label>
+  <label>To<input id="to" maxlength="24" placeholder="Ayesha"></label>
+  <label>From<input id="by" maxlength="24" placeholder="Nimra"></label>
   <select id="w" aria-label="Message"><option>May your home be full of warmth and laughter.</option><option>You make every season brighter. Thank you for being you.</option><option>Wishing you joy, good health and sweet surprises.</option></select>
-  <button id="go">Dobara dekhein 🎁</button>
+  <button id="go">Preview my card 🎁</button>
+  <button id="copy">Copy my card link 🔗</button>
 </div>
 <script>
 const $=id=>document.getElementById(id), card=$('card');
@@ -110,6 +111,11 @@ $('env').onclick=open;
 $('go').onclick=()=>{card.classList.remove('open');card.scrollIntoView({behavior:'smooth'})};
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊';muted?ac&&ac.close().catch(()=>{}):music();ac=muted?null:ac};
 card.addEventListener('click',e=>{if(e.target.closest('button'))return;const r=card.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
+$('copy').onclick=async()=>{
+  const link=location.href.split('#')[0]+'#card-'+clean($('to').value)+'--'+clean($('by').value)+'--'+$('w').selectedIndex+'--s';
+  try{await navigator.clipboard.writeText(link);$('copy').textContent='Link copied. Now send it!'}catch(e){prompt('Copy this link:',link)}
+};
+if(location.hash.endsWith('--s'))document.querySelector('.form').style.display='none';
 addEventListener('hashchange',load);load();
 const cv=$('snow'),x=cv.getContext('2d');
 const flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,s:.0008+Math.random()*.0018}));
